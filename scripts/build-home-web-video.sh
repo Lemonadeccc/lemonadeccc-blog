@@ -22,7 +22,7 @@ fi
 
 mkdir -p "$MEDIA_DIR"
 
-COMMON_FILTER="scale=1280:-2:flags=lanczos,fps=24,format=yuv420p"
+COMMON_FILTER="scale=1280:-2:flags=lanczos,fps=30,format=yuv420p"
 
 echo "Extracting desktop poster..."
 "$FFMPEG_BIN" -y \
@@ -45,9 +45,8 @@ echo "Building desktop MP4..."
   -vf "$COMMON_FILTER" \
   -c:v libx264 \
   -preset slow \
-  -crf 29 \
-  -maxrate 1200k \
-  -bufsize 2400k \
+  -crf 27 \
+  -g 60 \
   -pix_fmt yuv420p \
   -movflags +faststart \
   "$MP4_OUTPUT"
@@ -61,7 +60,8 @@ echo "Building desktop WebM..."
   -vf "$COMMON_FILTER" \
   -c:v libsvtav1 \
   -preset 7 \
-  -crf 44 \
+  -crf 43 \
+  -g 60 \
   -b:v 0 \
   "$WEBM_OUTPUT"
 

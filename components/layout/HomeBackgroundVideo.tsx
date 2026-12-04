@@ -138,8 +138,8 @@ export function HomeBackgroundVideo() {
           setIsReady(true);
         }}
       >
-        <source src={HOME_VIDEO_WEBM_SRC} type='video/webm; codecs="av01.0.05M.08"' />
         <source src={HOME_VIDEO_MP4_SRC} type="video/mp4" />
+        <source src={HOME_VIDEO_WEBM_SRC} type='video/webm; codecs="av01.0.05M.08"' />
       </video>
     </div>
   );

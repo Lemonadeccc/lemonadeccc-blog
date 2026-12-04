@@ -270,7 +270,7 @@ export function mountPixelatedVideoEffect({
         videoFrameRequestId = null;
         if (!isRendering) return;
 
-        renderFrame(now);
+        renderFrame(now, true);
         scheduleNextFrame();
       });
       return;
