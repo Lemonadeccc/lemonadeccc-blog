@@ -2,6 +2,8 @@ import { getAllPosts } from "@/lib/posts";
 
 const SITE_URL = "https://lemonadec.cc";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const posts = await getAllPosts("en");
 

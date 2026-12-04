@@ -4,6 +4,8 @@ import { allProjects } from "@/lib/data";
 
 const SITE_URL = "https://lemonadec.cc";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getAllPostSlugs();
 
